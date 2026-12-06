@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2025-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -64,7 +64,7 @@ export class LoggingService
 
     private InformSomeoneViaNotification(message: string, line: string)
     {
-        const opcUserId = 1; //TODO: can't stay like this
+        const opcUserId = 1; //FIXME: can't stay like this
         this.notificationsManager.SendNotification(opcUserId, message, line);
     }
 

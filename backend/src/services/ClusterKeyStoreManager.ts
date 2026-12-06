@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -78,13 +78,13 @@ export class ClusterKeyStoreManager
             authTagLength: 16
         };
 
-        //TODO: there should be a permission check
-        //TODO: this should probably be done in a sql transaction
-        throw new Error("TODO: get all values and decrypt them");
+        //FIXME: there should be a permission check
+        //FIXME: this should probably be done in a sql transaction
+        throw new Error("FIXME: get all values and decrypt them");
 
         this.masterKey = newKey;
 
-        throw new Error("TODO: set all values and reencrypt");
+        throw new Error("FIXME: set all values and reencrypt");
     }
 
     public async SetHostSecret(hostId: number, secretName: string, secretValue: string)

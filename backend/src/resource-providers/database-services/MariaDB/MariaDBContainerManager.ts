@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -46,7 +46,7 @@ export class MariaDBContainerManager implements MariaDBInterface
 
         await shell.IssueCommand(["mariadbcheck", "--all-databases", "-u", "root", "-p"]);
         await shell.Expect("Enter password: ");
-        shell.SendInputLine("openprivatecloud" /*TODO: PW*/);
+        shell.SendInputLine("openprivatecloud" /*FIXME: PW*/);
 
         const data = await shell.BufferDataUntilCommandEnds();
         await shell.ExitSession();
@@ -109,7 +109,7 @@ export class MariaDBContainerManager implements MariaDBInterface
             env: [
                 {
                     varName: "MARIADB_ROOT_PASSWORD",
-                    value: "openprivatecloud" //TODO: PW
+                    value: "openprivatecloud" //FIXME: PW
                 }
             ],
             imageName: "mariadb",
@@ -129,7 +129,7 @@ export class MariaDBContainerManager implements MariaDBInterface
     private CreateClient(resourceReference: LightweightResourceReference)
     {
         const containerName = this.DeriveContainerName(resourceReference);
-        return new MySQLClient(() => this.dockerManager.SpawnShell(resourceReference.hostId, containerName), "mariadb", [], "openprivatecloud"); //TODO: pw
+        return new MySQLClient(() => this.dockerManager.SpawnShell(resourceReference.hostId, containerName), "mariadb", [], "openprivatecloud"); //FIXME: pw
     }
 
     private DeriveContainerName(resourceReference: LightweightResourceReference)

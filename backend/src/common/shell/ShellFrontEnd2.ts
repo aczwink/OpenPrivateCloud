@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -173,7 +173,7 @@ export class ShellFrontend2
         await this.WaitForStandardPrompt();
 
         //this.shellInterface.SendInput("echo $?\n");
-        //TODO: implement exit code tracking
+        //FIXME: implement exit code tracking
 
         await this.TerminateCurrentTracker();
     }

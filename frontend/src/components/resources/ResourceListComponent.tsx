@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -150,7 +150,7 @@ export class ResourceListComponent extends Component<{ query: (apiService: APISe
         const response = await this.input.query(this.apiService);
 
         if(response.data === undefined)
-            throw new Error("TODO: implement me");
+            throw new Error("FIXME: implement me");
         const data = response.data;
 
         data.SortBy(x => x.name);

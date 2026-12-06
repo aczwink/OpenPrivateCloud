@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -130,7 +130,7 @@ export class ShowSMARTInfoComponent extends Component
     private RenderErrors(smartInfo: SMART_Result)
     {
         if(smartInfo.ata_smart_error_log.summary.count > 0)
-            alert("TODO: DEVICE ERRORS IMPLEMENT ME");
+            alert("FIXME: DEVICE ERRORS IMPLEMENT ME");
 
         return <fragment>
             <h2>Errors</h2>
@@ -156,7 +156,7 @@ export class ShowSMARTInfoComponent extends Component
     private RenderTests(smartInfo: SMART_Result)
     {
         if(smartInfo.ata_smart_self_test_log.standard.count > 0)
-            alert("TODO: TEST RESULTS IMPLEMENT ME");
+            alert("FIXME: TEST RESULTS IMPLEMENT ME");
 
         return <fragment>
             <h2>Tests</h2>

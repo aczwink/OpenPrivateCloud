@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -50,7 +50,7 @@ export class PermissionsManager
     {
         await this.roleAssignmentsController.DeleteResourceLevelRoleAssignment(resourceId, roleAssignment);
 
-        //TODO: need a new better concept for this
+        //FIXME: need a new better concept for this
         /*const hostId = await this.resourcesController.QueryHostIdOfInstance(resourceId);
         const userGroupIds = await this.permissionsController.QueryGroupsAssociatedWithHost(hostId!);
 
@@ -81,7 +81,7 @@ export class PermissionsManager
 
         const resource = await this.resourcesController.QueryResource(resourceReference.id);
         if(resource === undefined)
-            throw new Error("TODO: implement me");
+            throw new Error("FIXME: implement me");
 
         return await this.HasUserPermissionOnResourceGroupScope(resource.instanceGroupId, opcUserId, permission);
     }
@@ -138,14 +138,14 @@ export class PermissionsManager
 
     public async QueryGroupsWithPermission(resourceId: number, permission: string)
     {
-        //TODO: cluster level
-        //TODO: RG level
+        //FIXME: cluster level
+        //FIXME: RG level
         const objectIds = await this.permissionsController.GetObjectsWithResourceLevelPermission(resourceId, permission);
         const groupIds = [];
         for (const objectId of objectIds)
         {
             if(!objectId.startsWith("g"))
-                throw new Error("TODO: implement this better!");
+                throw new Error("FIXME: implement this better!");
             groupIds.push(parseInt(objectId.substring(1)));
         }
         return groupIds.Values();

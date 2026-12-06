@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -141,7 +141,7 @@ export class MariaDBHostManager implements MariaDBInterface
         await this.remoteRootFileSystemManager.ChangeOwnerAndGroup(context.hostId, resourceDir, uid, gid);
 
         await this.systemServicesManager.StopService(context.hostId, "mariadb");
-        //TODO: should actually install a new db
+        //FIXME: should actually install a new db
         //await this.remoteCommandExecutor.ExecuteCommand(["sudo", "mysql_install_db", "--user=mysql", "--datadir=" + instanceDir], context.hostId);
         await this.remoteCommandExecutor.ExecuteCommand(["sudo", "rsync", "-av", "/var/lib/mysql", resourceDir], context.hostId);
 

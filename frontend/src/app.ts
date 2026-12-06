@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -60,7 +60,7 @@ async function StartUpApp()
             navbar: [
                 [dashboardRoute, resourcesRoute, resourceGroupsRoute, dataExplorerRoute],
                 [accessRoute, hostsRoute, clusterRoute],
-                [userSettingsViewModel] //TODO: should go to user layout part as soon as oauth2 integration is done
+                [userSettingsViewModel] //FIXME: should go to user layout part as soon as oauth2 integration is done
             ],
             user: [],
         },

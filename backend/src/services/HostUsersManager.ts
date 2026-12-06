@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -72,7 +72,7 @@ export class HostUsersManager
         const linuxGroupName = this.MapGroupToLinuxGroupName(userGroupId);
         await this.DeleteHostGroup(hostId, linuxGroupName);
 
-        //TODO: need a better concept for this
+        //FIXME: need a better concept for this
         /*const members = await this.usersManager.QueryGroupMembers(userGroupId);
         const userIds = await this.permissionsController.QueryAllUsersRequiredOnHost(hostId);
 
@@ -170,7 +170,7 @@ export class HostUsersManager
     private async DeleteUserFromHostIfNotUsed(hostId: number, opcUserId: number)
     {
         //const isRequired = await this.permissionsController.IsUserRequiredOnHost(hostId, opcUserId);
-        const isRequired = true; //TODO: need a better concept for this
+        const isRequired = true; //FIXME: need a better concept for this
         if(!isRequired)
             await this.DeleteUserFromHost(hostId, opcUserId);
     }

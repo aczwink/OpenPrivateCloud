@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -38,7 +38,7 @@ export class NextcloudManager
     //Public methods
     public async DeleteResource(resourceReference: LightweightResourceReference)
     {
-        //TODO: this.DeleteDatabaseAndUser
+        //FIXME: this.DeleteDatabaseAndUser
         await this.managedDockerContainerManager.DestroyContainer(resourceReference);
         await this.resourcesManager.RemoveResourceStorageDirectory(resourceReference);
     }
@@ -57,8 +57,8 @@ export class NextcloudManager
     {
         await this.resourcesManager.CreateResourceStorageDirectory(context.resourceReference);
 
-        //TODO: mysql setup this.SetupDatabase()
-        //TODO: SSL encryption
+        //FIXME: mysql setup this.SetupDatabase()
+        //FIXME: SSL encryption
 
         const vNetRef = await this.resourcesManager.CreateResourceReferenceFromExternalId(instanceProperties.vnetResourceExternalId);
         await this.resourceDependenciesController.SetResourceDependencies(context.resourceReference.id, [vNetRef!.id]);
@@ -99,7 +99,7 @@ export class NextcloudManager
             removeOnExit: false,
             restartPolicy: "always",
             volumes: [
-                //TODO: volumes
+                //FIXME: volumes
             ],
         });
     }

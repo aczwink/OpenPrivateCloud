@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -71,7 +71,7 @@ export class HostFirewallSettingsManager implements FirewallZoneDataProvider
     public async ProvideData(hostId: number): Promise<FirewallZoneData>
     {
         return {
-            addressSpace: new CIDRRange("255.255.255.255/32"), //TODO: this is incorrect but this value is currently not used in this case
+            addressSpace: new CIDRRange("255.255.255.255/32"), //FIXME: this is incorrect but this value is currently not used in this case
             inboundRules: await this.QueryHostFirewallRules(hostId, "Inbound"),
             outboundRules: await this.QueryHostFirewallRules(hostId, "Outbound"),
             portForwardingRules: await this.QueryPortForwardingRules(hostId),

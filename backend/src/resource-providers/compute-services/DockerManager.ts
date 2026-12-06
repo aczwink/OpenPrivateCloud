@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -227,7 +227,7 @@ export class DockerManager
     {
         const data = await this.InspectContainer(hostId, containerName);
         if(data === undefined)
-            throw new Error("Container is not there. Can't spawn shell."); //TODO: because of the bad shell implementation, we need to track this beforehand :S
+            throw new Error("Container is not there. Can't spawn shell."); //FIXME: because of the bad shell implementation, we need to track this beforehand :S
 
         const hostShell = await this.remoteCommandExecutor.SpawnRawShell(hostId);
 

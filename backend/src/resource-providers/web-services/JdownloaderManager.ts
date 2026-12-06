@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -191,7 +191,7 @@ export class JdownloaderManager
                     additionalHosts: [],
                     capabilities: [],
                     dnsSearchDomains: [],
-                    //dnsServers: [dockerNetwork.primaryDNS_Server], //TODO fix this: for some reason it doesn't work within the vnet
+                    //dnsServers: [dockerNetwork.primaryDNS_Server], //FIXME fix this: for some reason it doesn't work within the vnet
                     dnsServers: [],
                     env: [
                         {
@@ -209,7 +209,7 @@ export class JdownloaderManager
                     ],
                     imageName: "jaymoulin/jdownloader",
                     macAddress: this.managedDockerContainerManager.CreateMAC_Address(resourceReference.id),
-                    //networkName: dockerNetwork.name, //TODO fix this: for some reason it doesn't work within the vnet
+                    //networkName: dockerNetwork.name, //FIXME fix this: for some reason it doesn't work within the vnet
                     networkName: "host",
                     portMap: [],
                     privileged: false,

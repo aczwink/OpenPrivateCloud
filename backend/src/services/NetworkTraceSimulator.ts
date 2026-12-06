@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2024-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -141,7 +141,7 @@ export class NetworkTraceSimulator
         {
             if(rule.source === "Any")
                 return true;
-            throw new Error("TODO: implement: " + rule.source);
+            throw new Error("FIXME: implement: " + rule.source);
         }
 
         function PortMatches()
@@ -261,7 +261,7 @@ export class NetworkTraceSimulator
                             return this.SendPacketToHost(trace.targetLocation.hostId, trace);
                         return this.RoutePacketToHost(trace.targetLocation.hostId, trace);
                     case "hosts-net":
-                        throw new Error("TODO impl7: " + trace.targetLocation.type);
+                        throw new Error("FIXME impl7: " + trace.targetLocation.type);
                     case "vnet":
                         return this.RoutePacketOnHostToVNet(trace.currentLocation.hostId, trace);
                 }
@@ -274,14 +274,14 @@ export class NetworkTraceSimulator
                     case "host":
                         return this.RoutePacketToHost(trace.targetLocation.hostId, trace);
                     case "hosts-net":
-                        throw new Error("TODO impl2: " + trace.targetLocation.type);
+                        throw new Error("FIXME impl2: " + trace.targetLocation.type);
                     case "vnet":
-                        throw new Error("TODO impl3: " + trace.targetLocation.type);
+                        throw new Error("FIXME impl3: " + trace.targetLocation.type);
                 }
             }
 
             case "vnet":
-                throw new Error("TODO impl5: " + trace.currentLocation.type);
+                throw new Error("FIXME impl5: " + trace.currentLocation.type);
         }
     }
 
@@ -304,7 +304,7 @@ export class NetworkTraceSimulator
                     return this.ForwardPacketToVNet(vnetId, trace);
                 }
                 else
-                    throw new Error("TODO: not implemented");
+                    throw new Error("FIXME: not implemented");
             }
         }
 

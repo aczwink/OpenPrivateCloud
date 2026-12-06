@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -59,7 +59,7 @@ export class SharedFolderPermissionsManager
 
         await this.hostUsersManager.SyncGroupsToHost(resourceReference.hostId, readGroups.ToArray()); //make sure these do exist so that setfacl can set correct permissions
 
-        //TODO: without the "-R" and without the default acl every user can only edit his own files inside the share. Maybe this is desired some day
+        //FIXME: without the "-R" and without the default acl every user can only edit his own files inside the share. Maybe this is desired some day
         await this.remoteCommandExecutor.ExecuteCommand(["sudo", "setfacl", "-R", "--set", aclString, dirPath], resourceReference.hostId);
         await this.remoteCommandExecutor.ExecuteCommand(["sudo", "setfacl", "-R", "-d", "--set", aclString, dirPath], resourceReference.hostId);
     }

@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2023-2024 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2023-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -43,18 +43,18 @@ export class BindContainerManager
 
     public async RestartContainer(resourceReference: LightweightResourceReference, configDir: string)
     {
-        throw new Error("TODO: MISSING vnetResourceExternalId, dnsServers");
+        throw new Error("FIXME: MISSING vnetResourceExternalId, dnsServers");
 
         const config: DockerContainerConfig = {
             additionalHosts: [],
             capabilities: [],
             dnsSearchDomains: [],
-            dnsServers: [], //TODO: set this
+            dnsServers: [], //FIXME: set this
             env: [
             ],
             imageName: "ubuntu/bind9:latest",
             macAddress: this.managedDockerContainerManager.CreateMAC_Address(resourceReference.id),
-            networkName: "TODO",
+            networkName: "FIXME",
             portMap: [
                 {
                     containerPort: 53,

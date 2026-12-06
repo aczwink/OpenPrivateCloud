@@ -1,6 +1,6 @@
 /**
  * OpenPrivateCloud
- * Copyright (C) 2019-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2019-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,7 +39,7 @@ export class UsersManager
         {
             const response = await this.oidpService.users._any_.get(oAuth2Subject);
             if(response.statusCode !== 200)
-                throw new Error("TODO");
+                throw new Error("FIXME");
             
             const userId = await this.usersController.CreateUser(response.data.userAccount.externalId, response.data.ad.userPrincipalName, this.CreateSambaPassword());
             return userId;
@@ -75,9 +75,9 @@ export class UsersManager
             throw new Error("Method not implemented.");
         const response = await this.oidpService.users._any_.get(oAuth2Subject);
         if(response.statusCode !== 200)
-            throw new Error("TODO");
+            throw new Error("FIXME");
         if(response.data.userAccount.type !== "human")
-            throw new Error("TODO");
+            throw new Error("FIXME");
 
         return response.data.userAccount.givenName;
     }
@@ -89,9 +89,9 @@ export class UsersManager
             throw new Error("Method not implemented.");
         const response = await this.oidpService.users._any_.get(oAuth2Subject);
         if(response.statusCode !== 200)
-            throw new Error("TODO");
+            throw new Error("FIXME");
         if(response.data.userAccount.type !== "human")
-            throw new Error("TODO");
+            throw new Error("FIXME");
 
         return response.data.userAccount.eMailAddress;
     }
